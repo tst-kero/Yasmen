@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العائلة السعيدة والبيت العجيب - قصة تفاعلية</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --bg-color: #f7f1e3;
+            --text-color: #2d3436;
+            --correct-color: #26de81;
+            --wrong-color: #ff7675;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 95%;
+            max-width: 500px;
+            background: white;
+            margin-top: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-bar { background: #eee; height: 5px; width: 100%; }
+        #progress { background: var(--primary-color); height: 100%; width: 5%; transition: 0.3s; }
+        
+        .page { display: none; padding: 20px; animation: slideIn 0.4s ease-out; }
+        .page.active { display: block; }
+        
+        .page img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 15px; }
+        h2 { color: var(--primary-color); font-size: 1.4rem; margin-top: 0; }
+        p { line-height: 1.6; color: var(--text-color); font-size: 1.1rem; text-align: justify; }
+
+        .question-box { margin-top: 20px; }
+        .option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: right;
+            background: #fff;
+            font-size: 1rem;
+        }
+        .option:hover { border-color: var(--primary-color); }
+        .option.correct { background-color: var(--correct-color); color: white; border-color: var(--correct-color); }
+        .option.wrong { background-color: var(--wrong-color); color: white; border-color: var(--wrong-color); }
+
+        .controls { display: flex; justify-content: space-between; padding: 20px; width: 95%; max-width: 500px; }
+        button.nav-btn { background: var(--primary-color); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        button:disabled { background: #ccc; }
+        .page-number { font-weight: bold; color: #666; align-self: center; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container" id="bookContainer">
+    <div class="progress-bar"><div id="progress"></div></div>
+
+    <div class="page active"><img src="images/1.jpeg"><h2>العائلة السعيدة والبيت العجيب</h2><p>في مكان سري وساحر، ينبض "البيت العجيب" بالحياة. هنا تعيش عائلة القوة السحرية بقيادة الجدة نونا حارسة الشمعة. الجميع يملك قوى مذهلة، إلا "لين" التي تبحث عن مكانها بينهم.</p></div>
+    
+    <div class="page"><img src="images/2.jpeg"><h2>أفراد العائلة المميزون</h2><p>هناك العم نزار الذي يرى المستقبل، وهالة القوية، ووردة اللامعة التي تزرع الأزهار، والخالة غيمة التي يتحكم مزاجها بالطقس، والأم شفا التي تشفي الجروح بطعامها اللذيذ.</p></div>
+    
+    <div class="page"><img src="images/3.jpeg"><h2>يوم توزيع الهدايا</h2><p>بدأ الاحتفال بمنح هدية لطفل جديد. لين تحاول المساعدة لكنها تشعر بأنها عبء. فجأة، لمحت لين شيئاً مرعباً: شقوقاً تظهر في جدران البيت! لكن الجدة نونا لم تصدقها.</p></div>
+    
+    <div class="page">
+        <h2>اختبر تركيزك 💡</h2>
+        <p>ماذا رأت لين في البيت العجيب؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) شقوق تظهر وتختفي بسرعة </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) نافذة جديدة</button>
+            <button class="option" onclick="checkAnswer(this, false)">ج) باب سحري</button>
+        </div>
+    </div>
+
+    <div class="page"><img src="images/4.jpeg"><h2>نبوءة العم نزار</h2><p>تسللت لين لغرفة العم نزار المحظورة وجمعت قطع نبوءة محطمة. رأت صورة مخيفة لنفسها أمام البيت وهو ينهار. بدأ الخوف يتسرب للجميع، وبدأت القوى السحرية تضعف.</p></div>
+    
+    <div class="page">
+        <h2>اختبر تركيزك 💡</h2>
+        <p>ماذا وجدت لين في غرفة العم نزار (الكهف)؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) بقايا نبوءة محطمة </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) كتاب قديم</button>
+            <button class="option" onclick="checkAnswer(this, false)">ج) صندوق كنز</button>
+        </div>
+    </div>
+
+    <div class="page"><img src="images/5.jpeg"><h2>العم نزار لم يرحل!</h2><p>اكتشفت لين أن العم نزار لم يغادر البيت أبداً، بل كان مختبئاً خلف الجدران ليظل قريباً من العائلة. توسلت إليه لين ليصنع نبوءة جديدة لإنقاذ السحر.</p></div>
+    
+    <div class="page">
+        <h2>اختبر تركيزك 💡</h2>
+        <p>أين كان العم نزار طوال الوقت؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) مختبئ في الجدران </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) في الحديقة</button>
+        </div>
+    </div>
+
+    <div class="page"><img src="images/6.jpeg"><h2>المفتاح هو الحب</h2><p>كشفت النبوءة أن الحل يكمن في تصالح لين مع أختها وردة اللامعة وعناقهما. السحر لن يعود بالقوة، بل بصدق المشاعر والترابط العائلي اعترفت وردة للين أنها تكره دور "الفتاة المثالية". وبدأت لأول مرة تزرع نباتات غريبة وشائكة تعبر عن شخصيتها المرحة، مما أعطى استقراراً مؤقتاً للبيت.</p></div>
+    
+    <div class="page">
+        <h2>اختبر تركيزك 💡</h2>
+        <p>ماذا فعلت لين مع وردة اللامعة؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) احتضنتها </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) صرخت عليها</button>
+            <button class="option" onclick="checkAnswer(this, false)">ج) تجاهلتها</button>
+        </div>
+    </div>
+
+    <div class="page"><img src="images/7.jpeg"><h2>لحظة الانهيار</h2><p>
+
+خافت الجدة من هذا التمرد وتشاجرت مع لين بقسوة. في تلك اللحظة، انطفأت الشمعة تماماً وانهار البيت العجيب وتحطم كل شيء أمام أعينهم..</p></div>
+     <div class="page">
+        <h2>ماذا حدث؟ 😮</h2>
+        <p>ماذا حدث فجأة عندما غضبت الجدة؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) انطفأت الشمعة وانهار البيت </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) أضاء البيت</button>
+        </div>
+    </div>
+
+ 
+
+    <div class="page"><img src="images/8.jpeg"><h2>اعتذار الجدة</h2><p>
+
+وجدت الجدة لين تبكي عند النهر. هناك، اعترفت الجدة بخوفها واعتذرت للين لأنها لم تقدر قيمتها الحقيقية. أدركت الجدة أن العائلة أهم من السحر.</p></div>
+    
+<div class="page">
+        <h2>أين لين؟</h2>
+        <p>أين وجدت الجدة نونا لين؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) على ضفة النهر </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) في الحديقة</button>
+            <button class="option" onclick="checkAnswer(this, false)">ج) في المطبخ</button>
+        </div>
+    </div>
+   <div class="page">
+        <h2>فكر معي 🤔</h2>
+        <p>إذا تشاجرت مع أحد أفراد العائلة، ماذا يمكن أن تفعل؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) أعتذر وأتحدث بهدوء </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) أصرخ وأغضب</button>
+            <button class="option" onclick="checkAnswer(this, false)">ج) أترك المكان وأبتعد</button>
+        </div>
+    </div>
+
+
+
+    <div class="page"><img src="images/9.jpeg"><h2>إعادة البناء</h2><p>
+
+تعاونت العائلة والجيران لإعادة بناء البيت يدوياً. وعند وضع مقبض الباب الأخير، أصرت الجدة أن تضعه لين بنفسها لأنها "قلب البيت" الحقيقي.</p></div>
+    
+
+
+    <div class="page"><img src="images/11.jpeg"><h2>قلب البيت</h2><p>بمجرد لمسة لين، عادت الحياة والألوان للبيت. اكتشف الجميع أن حبهم الصادق هو السحر الحقيقي. لم تحصل لين على قوة خارقة، لكنها أصبحت القوة التي تجمعهم جميعاً.</p></div>
+
+   <div class="page"><img src="images/12.jpeg"><h2>النهاية</h2><p>الأم شفا تقدم وجبة لذيذة تشفي كل الجروح والآلام.</p></div>
+
+
+    <div class="page">
+        <h2>السؤال الأخير 🏆</h2>
+        <p>ما هو السحر الحقيقي الذي اكتشفته العائلة؟</p>
+        <div class="question-box">
+            <button class="option" onclick="checkAnswer(this, true)">أ) حب العائلة ومساعدتهم لبعض </button>
+            <button class="option" onclick="checkAnswer(this, false)">ب) البيت العجيب</button>
+            <button class="option" onclick="checkAnswer(this, false)">ج) الألعاب</button>
+        </div>
+        <button onclick="location.reload()" style="width:100%; margin-top:20px; background:var(--primary-color); color:white; border:none; padding:15px; border-radius:10px; cursor:pointer; font-weight:bold;">إعادة القراءة واللعب</button>
+    </div>
+</div>
+
+<div class="controls">
+    <button id="prevBtn" class="nav-btn" onclick="move(-1)" disabled>السابق</button>
+    <div class="page-number" id="pageNumber">1 / 19</div>
+    <button id="nextBtn" class="nav-btn" onclick="move(1)">التالي</button>
+</div>
+
+<script>
+    let current = 0;
+    let currentAudio = null;
+    const pages = document.querySelectorAll('.page');
+    const prog = document.getElementById('progress');
+    const num = document.getElementById('pageNumber');
+
+    function playPageAudio(pageIndex) {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+        // ملاحظة: تأكد من تسمية ملفات الصوت بالترتيب الجديد (1-19)
+        const audioFile = `sounds/${pageIndex + 1}.mp3`;
+        currentAudio = new Audio(audioFile);
+        currentAudio.play().catch(e => console.log("الصوت بانتظار التفاعل."));
+    }
+
+    function move(step) {
+        pages[current].classList.remove('active');
+        current += step;
+        pages[current].classList.add('active');
+
+        document.getElementById('prevBtn').disabled = (current === 0);
+        document.getElementById('nextBtn').style.visibility = (current === pages.length - 1) ? 'hidden' : 'visible';
+        
+        num.innerText = `${current + 1} / ${pages.length}`;
+        prog.style.width = ((current + 1) / pages.length * 100) + '%';
+        
+        playPageAudio(current);
+        window.scrollTo(0, 0);
+    }
+
+    function checkAnswer(btn, isCorrect) {
+        const options = btn.parentElement.querySelectorAll('.option');
+        options.forEach(opt => opt.style.pointerEvents = 'none');
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('wrong');
+            options.forEach(opt => {
+                if (opt.innerText.includes('✅')) opt.classList.add('correct');
+            });
+        }
+    }
+
+    document.body.addEventListener('click', function() {
+        if (current === 0 && (!currentAudio || currentAudio.paused)) {
+            playPageAudio(0);
+        }
+    }, { once: true });
+</script>
+
+</body>
+</html>
